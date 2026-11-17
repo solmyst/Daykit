@@ -30,7 +30,33 @@ export const tools = [
  tool('notes','Quick notes','Productivity','A quiet place to think. Save your notes as a text file.','NotebookPen','notes',['student','write']),
  tool('audio-trim','Trim audio','Audio & video','Keep the part you need and export it as a WAV file.','AudioLines','audio',['cut','mp3','wav']),
  tool('audio-wav','Audio to WAV','Converters','Convert browser-supported audio to uncompressed WAV.','Music2','audio',['mp3','sound']),
- tool('video-frame','Video to image','Audio & video','Capture a frame from your video as a PNG image.','Video','video',['snapshot','thumbnail'])
+ tool('video-frame','Video to image','Audio & video','Capture a frame from your video as a PNG image.','Video','video',['snapshot','thumbnail']),
+ tool('edit-pdf','PDF editor','PDF','Add text, highlights, drawings and images. Reorder, rotate or delete pages.','PenLine','pdfedit',['edit','annotate','fill','highlight','whiteout','organize']),
+ tool('sign-pdf','Sign PDF','PDF','Draw your signature and place it on any page of your PDF.','Signature','pdfedit',['signature','esign','fill','form']),
+ tool('delete-pdf-pages','Delete PDF pages','PDF','Remove the pages you do not need from a PDF.','Trash2','pdf',['remove','pages','cut']),
+ tool('add-page-numbers','Add page numbers','PDF','Number every page of a PDF, top or bottom.','Hash','pdf',['pagination','footer']),
+ tool('watermark-pdf','Watermark PDF','PDF','Stamp a diagonal text watermark such as DRAFT on every page.','Stamp','pdf',['stamp','draft','confidential']),
+ tool('pdf-to-images','PDF to images','PDF','Turn each PDF page into a PNG or JPG image.','Images','pdfimages',['jpg','png','convert','export']),
+ tool('pdf-to-text','PDF to text','PDF','Copy out the selectable text from a PDF.','ScanText','pdftext',['extract','copy','convert']),
+ tool('compress-pdf','Compress PDF','PDF','Shrink scanned or photo-heavy PDFs for email and uploads.','FileArchive','pdfcompress',['reduce','smaller','email','optimize']),
+ tool('rotate-flip-image','Rotate & flip image','Image','Turn a photo the right way up, or mirror it.','FlipHorizontal','image',['rotate','mirror','turn','photo']),
+ tool('grayscale-image','Black & white image','Image','Convert any photo to grayscale.','Contrast','image',['grayscale','monochrome','photo']),
+ tool('loan-emi','Loan EMI calculator','Calculators','Work out the monthly payment, total interest and total cost of a loan.','Banknote','form',['emi','mortgage','interest','finance']),
+ tool('compound-interest','Savings & SIP calculator','Calculators','See how savings grow with compound interest and monthly contributions.','PiggyBank','form',['investment','sip','finance','growth']),
+ tool('discount-tax','Discount & GST calculator','Calculators','Find the final price after a discount and tax.','Tag','form',['sale','vat','gst','shopping']),
+ tool('tip-split','Tip & bill splitter','Calculators','Split a restaurant bill and tip between friends.','Receipt','form',['restaurant','split','share']),
+ tool('bmi','BMI calculator','Calculators','Check your body mass index in metric or imperial units.','Scale','form',['health','weight','height']),
+ tool('age-calculator','Age calculator','Calculators','Find an exact age in years, months and days, and the next birthday.','Cake','form',['birthday','date','student']),
+ tool('json-to-csv','JSON to CSV','Converters','Turn a JSON array into a spreadsheet-ready CSV.','Table','text',['spreadsheet','excel','data']),
+ tool('jwt-decoder','JWT decoder','Developer','Read the header and claims inside a JSON Web Token.','KeyRound','text',['token','auth','decode']),
+ tool('timestamp-converter','Unix timestamp converter','Developer','Convert between Unix time and readable dates.','Clock','text',['epoch','date','time']),
+ tool('number-base','Number base converter','Developer','Convert between binary, octal, decimal and hexadecimal.','Binary','text',['hex','binary','radix']),
+ tool('html-entities','HTML entity encoder','Developer','Escape or unescape HTML special characters.','Code','text',['escape','unescape','html']),
+ tool('color-converter','Color converter','Developer','Convert HEX, RGB and HSL colors.','Palette','text',['hex','rgb','hsl','css','design']),
+ tool('slug-generator','URL slug generator','Text','Turn titles into clean, SEO-friendly URL slugs.','Link','text',['seo','url','permalink']),
+ tool('remove-line-breaks','Remove line breaks','Text','Join broken lines into clean paragraphs, handy for text copied from PDFs.','Eraser','text',['join','paragraph','pdf']),
+ tool('lorem-ipsum','Lorem ipsum generator','Text','Generate placeholder paragraphs for designs and mockups.','Type','text',['placeholder','dummy','design']),
+ tool('random-picker','Random name picker','Productivity','Draw a fair, random winner from a list. Great for classes and giveaways.','Shuffle','text',['raffle','giveaway','draw','teacher'])
 ];
-export const popularIds=['merge-pdf','compress-image','word-counter','image-converter','split-pdf','resize-image','json-formatter','qr-generator'];
+export const popularIds=['edit-pdf','merge-pdf','compress-pdf','sign-pdf','compress-image','word-counter','image-converter','loan-emi'];
 export function searchTools(query,category='All tools'){const terms=query.toLowerCase().trim().split(/\s+/).filter(Boolean);return tools.filter(t=>(category==='All tools'||t.category===category||(category==='Documents'&&['text-to-pdf','images-to-pdf','csv-json','notes'].includes(t.id))||(category==='Student'&&t.tags.includes('student')))&&terms.every(q=>[t.name,t.description,t.category,...t.tags].join(' ').toLowerCase().includes(q)));}

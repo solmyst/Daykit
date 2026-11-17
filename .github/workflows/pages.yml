@@ -31,10 +31,16 @@ jobs:
         run: npm test
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
+      - name: Build for end-to-end tests (served at the site root)
+        run: npm run build
+      - name: Install test browser
+        run: npx playwright install --with-deps chromium
+      - name: End-to-end and accessibility tests
+        run: npm run test:e2e
       - name: Configure Pages
         id: pages
         uses: actions/configure-pages@v5
-      - name: Build static site
+      - name: Build static site for GitHub Pages
         run: npm run build
         env:
           VITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}/

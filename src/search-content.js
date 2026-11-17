@@ -1,6 +1,18 @@
 export const homeTitle = 'Free Online PDF, Image & Text Tools | Daykit';
 
 const guides = {
+  'edit-pdf': {
+    title: 'Edit & Organize PDF Pages Without Uploading | Daykit',
+    detail: 'Open a PDF to rearrange, rotate, or delete pages. Use the annotation controls to add text, highlights, drawings, or images. Download a copy and review it before sending. The whiteout tool covers content visually and should never be used to redact sensitive information.',
+  },
+  'compress-pdf': {
+    title: 'Compress PDF Files in Your Browser | Daykit',
+    detail: 'Choose a PDF, set the compression quality, and compare the output size. This tool rasterizes pages, so the result may lose selectable text and interactive features. Keep the original and check small text for legibility.',
+  },
+  'pdf-to-images': {
+    title: 'Convert PDF Pages to JPG or PNG Online | Daykit',
+    detail: 'Choose JPG for compact page previews or PNG for crisp diagrams and text. Download each page image you need after conversion.',
+  },
   'remove-photo-metadata': {
     title: 'Remove Photo EXIF & GPS Metadata Online | Daykit',
     detail: 'Choose a JPG, PNG, or WebP photo and download a freshly encoded copy. PNG is the default to avoid another round of lossy compression. This removes source metadata such as EXIF GPS and camera details. It cannot remove addresses or other clues visible in the picture.',

@@ -1,3 +1,4 @@
+import {extraText} from './extra.js';
 export function parsePages(value,count){
  if(!value.trim()) throw Error('Enter pages, for example 1-3, 5.');
  const result=[];
@@ -5,7 +6,7 @@ export function parsePages(value,count){
 }
 export function textStats(text){return {words:(text.trim().match(/\S+/gu)||[]).length,characters:Array.from(text).length,lines:text?text.split(/\r?\n/).length:0};}
 export function finite(value,label='Value'){if(String(value).trim()===''||!Number.isFinite(Number(value)))throw Error(`${label} must be a valid number.`);return Number(value);}
-export function statistics(text){const values=text.trim().split(/[\s,]+/).map(x=>finite(x));if(!text.trim())throw Error('Enter at least one number.');const sorted=[...values].sort((a,b)=>a-b);const n=values.length;return {count:n,mean:values.reduce((a,b)=>a+b/n,0),median:n%2?sorted[(n-1)/2]:sorted[n/2-1]/2+sorted[n/2]/2,min:sorted[0],max:sorted[n-1]};}
+export function statistics(text){if(!text.trim())throw Error('Enter at least one number.');const values=text.trim().split(/[\s,]+/).map(x=>finite(x));const sorted=[...values].sort((a,b)=>a-b);const n=values.length;return {count:n,mean:values.reduce((a,b)=>a+b/n,0),median:n%2?sorted[(n-1)/2]:sorted[n/2-1]/2+sorted[n/2]/2,min:sorted[0],max:sorted[n-1]};}
 export const units={Length:{m:1,km:1000,cm:.01,mm:.001,in:.0254,ft:.3048,yd:.9144,mi:1609.344},Mass:{kg:1,g:.001,lb:.45359237,oz:.028349523125},Temperature:{'°C':1,'°F':1,K:1}};
 export function convertUnit(v,group,from,to){v=finite(v);if(!units[group]||!(from in units[group])||!(to in units[group]))throw Error('Choose valid units.');if(group==='Temperature'){const c=from==='°F'?(v-32)*5/9:from==='K'?v-273.15:v;if(c< -273.150000001)throw Error('Temperature cannot be below absolute zero.');return to==='°F'?c*9/5+32:to==='K'?c+273.15:c;}return finite(v*(units[group][from]/units[group][to]),'Result');}
 export function percent(a,b,mode){a=finite(a,'First value');b=finite(b,'Second value');if(mode==='of')return finite(a/100*b,'Result');if(b===0)throw Error('The base value cannot be zero.');return finite(mode==='share'?a/b*100:(a-b)/Math.abs(b)*100,'Result');}
@@ -25,6 +26,7 @@ export async function transform(id,text,option='default'){
  if(id==='password')return password(option==='default'?20:Number(option));
  if(id==='average')return Object.entries(statistics(text)).map(([k,v])=>`${k}: ${v}`).join('\n');
  if(id==='csv-json'){const {default:Papa}=await import('papaparse');const parsed=Papa.parse(text,{header:true,skipEmptyLines:'greedy'});if(parsed.errors.length)throw Error(parsed.errors[0].message);if(!parsed.meta.fields?.length||!parsed.data.length)throw Error('Include a header row and at least one data row.');if(parsed.meta.renamedHeaders)throw Error('CSV headers must be unique.');return JSON.stringify(parsed.data,null,2);}
+ if(extraText[id])return extraText[id](text,option);
  throw Error('Unknown operation.');
 }
 export function wavEncode(buffer,start=0,end=buffer.duration){if(!Number.isFinite(start)||!Number.isFinite(end)||start<0||end>buffer.duration+.001||start>=end)throw Error('Choose a valid start and end within the audio duration.');const first=Math.floor(start*buffer.sampleRate),last=Math.min(buffer.length,Math.floor(end*buffer.sampleRate)),frames=last-first,channels=buffer.numberOfChannels;if(frames<1)throw Error('Choose a longer clip.');const data=new ArrayBuffer(44+frames*channels*2),view=new DataView(data);const str=(o,s)=>[...s].forEach((c,i)=>view.setUint8(o+i,c.charCodeAt(0)));str(0,'RIFF');view.setUint32(4,36+frames*channels*2,true);str(8,'WAVE');str(12,'fmt ');view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,channels,true);view.setUint32(24,buffer.sampleRate,true);view.setUint32(28,buffer.sampleRate*channels*2,true);view.setUint16(32,channels*2,true);view.setUint16(34,16,true);str(36,'data');view.setUint32(40,frames*channels*2,true);const inputs=Array.from({length:channels},(_,c)=>buffer.getChannelData(c));for(let i=0;i<frames;i++)for(let c=0;c<channels;c++){const s=Math.max(-1,Math.min(1,inputs[c][first+i]));view.setInt16(44+(i*channels+c)*2,s<0?s*32768:s*32767,true);}return data;}
