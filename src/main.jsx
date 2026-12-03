@@ -4,6 +4,7 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, AudioLines, Bi
 const Icons={ArrowDown,ArrowLeft,ArrowRight,ArrowUp,ArrowUpRight,AudioLines,Binary,Braces,CalendarDays,Calculator,CaseSensitive,ChartNoAxesColumn,Check,ChevronRight,CircleAlert,Clapperboard,Code,Copy,Download,Eraser,Expand,File,FileImage,Files,FileText,Fingerprint,GraduationCap,History,Image,ImageDown,KeyRound,LayoutGrid,Link,ListOrdered,LoaderCircle,Menu,Moon,Music2,NotebookPen,Pause,Percent,Play,QrCode,RefreshCw,RotateCw,Ruler,Scissors,Search,Share2,ShieldCheck,Sprout,Star,Sun,SunMoon,Table,Timer,Type,Upload,Video,Wrench,X,Zap};
 import {tools,categories,popularIds,searchTools} from './catalog';
 import './styles.css';
+import {searchContent} from './search-content';
 const Workspace=lazy(()=>import('./workspace'));
 const basePath=import.meta.env.BASE_URL.replace(/\/$/,'');
 const localPath=()=>location.pathname.startsWith(basePath)?location.pathname.slice(basePath.length)||'/':location.pathname;
@@ -19,7 +20,7 @@ function App(){const [query,setQuery]=useState(''),[category,setCategory]=useSta
  useEffect(()=>{const fn=e=>{if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();if(active){goHome();setTimeout(()=>searchRef.current?.focus(),0);}else searchRef.current?.focus();}};window.addEventListener('keydown',fn);return()=>window.removeEventListener('keydown',fn);},[active]);
  useEffect(()=>{const fn=()=>{setActive(tools.find(t=>'/tools/'+t.id===localPath().replace(/\/$/,'')));setCarry(null);};window.addEventListener('popstate',fn);return()=>window.removeEventListener('popstate',fn);},[]);
  useEffect(()=>{if(active){setRecent(prev=>{const next=[active.id,...prev.filter(id=>id!==active.id)].slice(0,6);save('daykit-recent',next);return next;});}},[active?.id]);
- useEffect(()=>{document.title=active?`${active.name} — Free, private | Daykit`:'Daykit — Your everyday, simplified';document.querySelector('meta[name="description"]').content=active?`${active.description} Free browser-based processing with downloadable results.`:'29 free everyday tools for PDFs, images, text, calculations and more. Process files in your browser.';},[active]);
+ useEffect(()=>{document.title=searchContent(active).title;document.querySelector('meta[name="description"]').content=active?`${active.description} Free browser-based processing with downloadable results.`:'29 free everyday tools for PDFs, images, text, calculations and more. Process files in your browser.';},[active]);
  function goHome(){history.pushState({},'',hrefFor('/'));setActive(null);setCarry(null);setMenu(false);}
  function openTool(t,file=null){history.pushState({},'',hrefFor('/tools/'+t.id+'/'));setActive(t);setCarry(file);setMenu(false);window.scrollTo(0,0);}
  function toggleFav(id){const next=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];setFavorites(next);save('daykit-favorites',next);}
