@@ -1,6 +1,7 @@
 export const categories = ['All tools','PDF','Documents','Image','Text','Converters','Developer','Calculators','Student','Productivity','Audio & video'];
 const tool = (id,name,category,description,icon,kind,tags=[]) => ({id,name,category,description,icon,kind,tags});
 export const tools = [
+ tool('remove-photo-metadata','Remove photo metadata','Image','Remove embedded GPS, EXIF, and camera information from JPG, PNG, or WebP photos.','ShieldCheck','image',['exif','gps','location','strip','privacy','metadata']),
  tool('merge-pdf','Merge PDF','PDF','Bring multiple PDFs together in one neat document.','Files','pdf',['combine','join','documents']),
  tool('compress-image','Compress image','Image','Smaller files. Beautiful images. Find the right balance.','ImageDown','image',['reduce','optimize','jpeg']),
  tool('word-counter','Word counter','Text','Count words, characters, and reading time instantly.','Type','text',['essay','student','count']),

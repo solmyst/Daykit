@@ -1,6 +1,6 @@
 # Daykit
 
-A working, privacy-first utility website with 29 tools, responsive layouts, light/dark appearance, search, favorites, recent tools, downloads, file handoffs, sharing, and an installable offline-capable web app.
+A working, privacy-first utility website with 30 tools, responsive layouts, light/dark appearance, search, favorites, recent tools, downloads, file handoffs, sharing, and an installable offline-capable web app.
 
 ## Run
 

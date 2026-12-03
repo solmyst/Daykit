@@ -1,7 +1,7 @@
 {
   "name": "Daykit — Everyday Tools",
   "short_name": "Daykit",
-  "description": "29 free, private browser tools for PDFs, images, text, calculations, and media.",
+  "description": "30 free, private browser tools for PDFs, images, text, calculations, and media.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

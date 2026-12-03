@@ -1,6 +1,10 @@
 export const homeTitle = 'Free Online PDF, Image & Text Tools | Daykit';
 
 const guides = {
+  'remove-photo-metadata': {
+    title: 'Remove Photo EXIF & GPS Metadata Online | Daykit',
+    detail: 'Choose a JPG, PNG, or WebP photo and download a freshly encoded copy. PNG is the default to avoid another round of lossy compression. This removes source metadata such as EXIF GPS and camera details. It cannot remove addresses or other clues visible in the picture.',
+  },
   'merge-pdf': {
     title: 'Merge PDF Files Online Without Uploading | Daykit',
     detail: 'Add at least two PDFs, arrange them in the order you want, then process and download a single PDF. Review the result before sharing it, especially if the originals contain signatures or interactive forms.',
