@@ -31,13 +31,14 @@ jobs:
         run: npm test
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
       - name: Build static site
         run: npm run build
         env:
-          VITE_BASE_PATH: /Daykit/
-          VITE_SITE_URL: https://solmyst.github.io/Daykit
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
+          VITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+          VITE_SITE_URL: ${{ steps.pages.outputs.base_url }}
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
